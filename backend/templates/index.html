@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<center>
+<h1 class="page-title">Welcome to Customer Segmentation System</h1>
+<p class="page-subtitle">
+  Smart customer insights powered by Machine Learning
+</p>
+</center>
+<!-- CARD ROW (THIS WAS MISSING) -->
+<div class="card-row">
+
+  <!-- USER PANEL -->
+  <div class="main-card blue">
+    <div class="card-icon">👤</div>
+    <h3>User Panel</h3>
+    <p>Upload datasets, view reports & insights</p>
+    <a href="/login" class="btn primary">Enter</a>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="main-card green">
+    <div class="card-icon">📝</div>
+    <h3>New Register</h3>
+    <p>Create a new account to access the system</p>
+    <a href="/register" class="btn success">Register</a>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="main-card purple">
+    <div class="card-icon">🛠️</div>
+    <h3>Admin Panel</h3>
+    <p>Manage users, datasets & feedback</p>
+    <a href="/admin_login" class="btn danger">Admin Login</a>
+  </div>
+
+</div>
+
+{% endblock %}

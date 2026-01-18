@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="admin-panel">
+
+  <h2>Admin Panel</h2>
+
+  <h3>Uploaded Files</h3>
+
+  <table class="admin-table">
+    <tr>
+      <th>Filename</th>
+      <th>User</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for u in uploads %}
+    <tr>
+      <td>{{ u.filename }}</td>
+      <td>User ID: {{ u.user_id }}</td>
+      <td>
+        <a href="/admin/preview/{{ u.filename }}" class="btn primary">View</a>
+        <a href="/report/{{ u.filename }}" class="btn success">Insights</a>
+        <a href="/admin/delete/{{ u.filename }}" class="btn danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <hr>
+
+  <h3>User Feedback</h3>
+  {% for f in feedbacks %}
+    <div class="feedback-card">
+      <b>{{ f.name }}</b>
+      <p>{{ f.message }}</p>
+    </div>
+  {% endfor %}
+
+  <a href="/logout" class="btn danger">Admin Logout</a>
+
+</div>
+
+{% endblock %}

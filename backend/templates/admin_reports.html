@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin – User Reports</h2>
+
+<table class="admin-table">
+    <tr>
+        <th>Filename</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for file in files %}
+    <tr>
+        <td>{{ file }}</td>
+        <td>
+            <a href="/cluster/{{ file }}" class="btn small">View Insights</a>
+            <a href="/download/{{ file }}" class="btn small secondary">Download PDF</a>
+            <a href="/report/{{ f.filename }}">Unified Report</a>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

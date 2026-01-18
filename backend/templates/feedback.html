@@ -1,0 +1,16 @@
+<!-- FEEDBACK SECTION -->
+<div class="admin-card">
+  <h3>💬 User Feedback</h3>
+
+  {% if feedbacks is not none and feedbacks|length > 0 %}
+    {% for f in feedbacks %}
+      <div class="feedback-box">
+        <p><strong>Name:</strong> {{ f.name }}</p>
+        <p><strong>Email:</strong> {{ f.email }}</p>
+        <p class="message">{{ f.message }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No feedback submitted yet.</p>
+  {% endif %}
+</div>

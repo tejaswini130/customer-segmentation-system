@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">Clustering Algorithm Comparison</h2>
+<p style="text-align:center; margin-bottom:30px;">
+Dataset: {{ filename }}
+</p>
+
+<div class="card">
+<table>
+    <tr>
+        <th>Algorithm</th>
+        <th>No. of Clusters</th>
+        <th>Silhouette Score</th>
+        <th>Pros</th>
+        <th>Cons</th>
+    </tr>
+
+    {% for r in results %}
+    <tr>
+        <td>{{ r.algorithm }}</td>
+        <td>{{ r.clusters }}</td>
+        <td>{{ r.silhouette }}</td>
+        <td>{{ r.pros }}</td>
+        <td>{{ r.cons }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-container">
+
+  <div class="dashboard-header">
+    <h2>User Dashboard</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+
+  <div class="dashboard-cards">
+
+    <div class="dash-card primary">
+      <h3>📂 Upload Dataset</h3>
+      <p>Upload CSV / Excel customer data</p>
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button class="btn">Upload</button>
+      </form>
+    </div>
+
+    <div class="dash-card accent">
+      <h3>📊 Unified Insights</h3>
+      <p>Clustering, BI & marketing strategy</p>
+      <p class="hint">Select a file below</p>
+    </div>
+
+        <div class="dash-card secondary">
+  <h3>Your Feedback</h3>
+
+  <!-- ✅ Feedback Form -->
+  <form action="/feedback/submit" method="POST" class="feedback-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Feedback" rows="3" required></textarea>
+    <button type="submit" class="btn">Submit Feedback</button>
+  </form>
+
+  <hr>
+
+  <!-- ✅ Feedback List -->
+  {% if feedbacks is not none and feedbacks|length > 0 %}
+  <table class="table">
+    <tr>
+      <th>Message</th>
+      <th>Action</th>
+    </tr>
+    {% for f in feedbacks %}
+    <tr>
+      <td>{{ f.message }}</td>
+      <td>
+        <a href="/feedback/delete/{{ f.id }}" class="btn danger"
+           onclick="return confirm('Delete this feedback?')">
+          Delete
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p class="empty">No feedback submitted yet.</p>
+  {% endif %}
+</div>
+
+    <h3>Your Uploaded Files</h3>
+    <table class="file-table">
+      <tr>
+        <th>Filename</th>
+        <th>Action</th>
+      </tr>
+      {% for u in uploads %}
+      <tr>
+        <td>{{ u.filename }}</td>
+        <td>
+          <a href="/report/{{ u.filename }}" class="link-btn">
+            View Unified Report
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

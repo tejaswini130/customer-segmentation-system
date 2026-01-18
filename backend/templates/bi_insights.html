@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">Business Intelligence Insights</h2>
+<p style="text-align:center; margin-bottom:30px;">
+Dataset: {{ filename }}
+</p>
+
+<div class="card">
+<table>
+    <tr>
+        <th>Cluster</th>
+        <th>% Customers</th>
+        <th>% Revenue</th>
+    </tr>
+    {% for s in summary %}
+    <tr>
+        <td>{{ s.cluster }}</td>
+        <td>{{ s.customers_pct }}%</td>
+        <td>{{ s.revenue_pct }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<br>
+
+<div class="card">
+<h3>Automated Marketing Strategies</h3>
+<ul>
+    {% for c, s in strategies.items() %}
+    <li><b>Cluster {{ c }}:</b> {{ s }}</li>
+    {% endfor %}
+</ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Runtime / generated
+uploads/
+*.db
+*.joblib
+*.xlsx
+*.csv
+*.pdf

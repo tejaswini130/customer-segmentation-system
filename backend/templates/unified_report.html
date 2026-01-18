@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="pdf-content">
+
+<h2 style="text-align:center;">Customer Intelligence Unified Report</h2>
+<p style="text-align:center;">Dataset: {{ filename }}</p>
+
+<hr>
+
+<!-- ================== COMPARISON ================== -->
+<h3>1. Algorithm Comparison</h3>
+<table class="table">
+<tr>
+    <th>Algorithm</th>
+    <th>No. of Clusters</th>
+    <th>Silhouette Score</th>
+    <th>Pros</th>
+    <th>Cons</th>
+</tr>
+{% for row in comparison %}
+<tr>
+    <td>{{ row.algorithm }}</td>
+    <td>{{ row.clusters }}</td>
+    <td>{{ row.score }}</td>
+    <td>{{ row.pros }}</td>
+    <td>{{ row.cons }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<!-- ================== CHARTS ================== -->
+<h3>2. Cluster Distribution</h3>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+
+    <div style="background:#fff;padding:15px;border-radius:10px;">
+        <canvas id="barChart" style="height:260px;"></canvas>
+    </div>
+
+    <div style="background:#fff;padding:15px;border-radius:10px;">
+        <canvas id="lineChart" style="height:260px;"></canvas>
+    </div>
+
+    <div style="background:#fff;padding:15px;border-radius:10px;">
+        <canvas id="pieChart" style="height:260px;"></canvas>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- ================== BI ================== -->
+<h3>3. Business Intelligence</h3>
+<table class="table">
+<tr>
+    <th>Cluster</th>
+    <th>Customer %</th>
+    <th>Revenue %</th>
+</tr>
+{% for row in bi %}
+<tr>
+    <td>{{ row.cluster }}</td>
+    <td>{{ row.customers_pct }}%</td>
+    <td>{{ row.revenue_pct }}%</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<!-- ================== STRATEGY ================== -->
+<h3>4. Marketing Strategy</h3>
+<ul>
+{% for c, s in strategies.items() %}
+    <li>
+        <b>Cluster {{ c }}:</b>
+        {{ s if s else "Engage customers with targeted offers and personalized communication." }}
+    </li>
+{% endfor %}
+</ul>
+
+</div>
+
+<br>
+
+<button onclick="downloadPDF()" class="btn primary">
+    Download Unified PDF Report
+</button>
+
+<!-- ================== SCRIPTS ================== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const labels = {{ clusters.keys() | list | tojson }};
+const values = {{ clusters.values() | list | tojson }};
+
+// Dynamic colors for ANY number of clusters
+const colors = labels.map((_, i) =>
+    ["#4e73df", "#1cc88a", "#36b9cc", "#f6c23e", "#e74a3b"][i % 5]
+);
+
+const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: { position: "bottom" }
+    }
+};
+
+new Chart(barChart, {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Customers",
+            data: values,
+            backgroundColor: colors
+        }]
+    },
+    options
+});
+
+new Chart(lineChart, {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Customers",
+            data: values,
+            borderColor: "#1cc88a",
+            fill: false,
+            tension: 0.4
+        }]
+    },
+    options
+});
+
+new Chart(pieChart, {
+    type: "pie",
+    data: {
+        labels: labels,
+        datasets: [{
+            data: values,
+            backgroundColor: colors
+        }]
+    },
+    options
+});
+
+async function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    // Allow charts to fully render
+    await new Promise(r => setTimeout(r, 600));
+
+    const canvas = await html2canvas(document.getElementById("pdf-content"), { scale: 2 });
+    const img = canvas.toDataURL("image/png");
+
+    const width = pdf.internal.pageSize.getWidth();
+    const height = (canvas.height * width) / canvas.width;
+
+    pdf.addImage(img, "PNG", 0, 10, width, height);
+    pdf.save("Customer_Intelligence_Report.pdf");
+}
+</script>
+
+{% endblock %}

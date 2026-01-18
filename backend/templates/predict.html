@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center;">New Customer Segment Prediction</h2>
+<p style="text-align:center; margin-bottom:30px;">
+Dataset: {{ filename }}
+</p>
+
+<div class="card" style="max-width:500px; margin:auto;">
+
+<form method="post">
+    <label>Age</label>
+    <input type="number" name="age" required>
+
+    <label>Annual Income</label>
+    <input type="number" name="income" required>
+
+    <label>Spending Score</label>
+    <input type="number" name="spending" required>
+
+    <button class="btn primary" style="width:100%; margin-top:15px;">
+        Predict Segment
+    </button>
+</form>
+
+{% if prediction is not none %}
+<hr>
+<h3>Prediction Result</h3>
+<p><b>Predicted Cluster:</b> {{ prediction }}</p>
+<p><b>Recommended Strategy:</b> {{ strategy }}</p>
+{% endif %}
+
+</div>
+
+{% endblock %}

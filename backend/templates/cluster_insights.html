@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title">Cluster Insights</h2>
+
+<!-- EVERYTHING TO EXPORT MUST BE INSIDE THIS -->
+<div id="pdf-content">
+
+    <!-- CHART SECTION -->
+    <div class="charts-section">
+
+        <div class="chart-card">
+            <h4>Customer Distribution (Bar)</h4>
+            <div class="chart-box">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h4>Cluster Trend (Line)</h4>
+            <div class="chart-box">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card pie-card">
+            <h4>Cluster Share (Pie)</h4>
+            <div class="chart-box">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- STRATEGY SECTION -->
+    <div class="strategy-section">
+        <h3>Marketing Strategy</h3>
+        <ul>
+        {% for c, s in strategies.items() %}
+            <li><b>Cluster {{ c }}:</b> {{ s }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+
+</div> <!-- END pdf-content -->
+
+<div style="margin-top:20px;">
+    <button onclick="downloadPDF()" class="btn primary">
+        Download PDF Report
+    </button>
+
+    {% if session.get("is_admin") %}
+    <button onclick="downloadPDF()" class="btn secondary">
+        Download Insights (Admin)
+    </button>
+    {% endif %}
+</div>
+
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = {{ counts.keys() | list | tojson }};
+const values = {{ counts.values() | list | tojson }};
+
+const options = {
+    responsive: true,
+    maintainAspectRatio: false
+};
+
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: { labels, datasets: [{ label: "Customers", data: values }] },
+    options
+});
+
+new Chart(document.getElementById("lineChart"), {
+    type: "line",
+    data: { labels, datasets: [{ label: "Customers", data: values, fill: false }] },
+    options
+});
+
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: { labels, datasets: [{ data: values }] },
+    options
+});
+</script>
+
+<!-- PDF LIBRARIES -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+async function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    const content = document.getElementById("pdf-content");
+
+    const canvas = await html2canvas(content, {
+        scale: 2,
+        useCORS: true
+    });
+
+    const imgData = canvas.toDataURL("image/png");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+    pdf.addImage(imgData, "PNG", 0, 10, pdfWidth, pdfHeight);
+    pdf.save("Cluster_Insights_Report.pdf");
+}
+</script>
+
+{% endblock %}
